@@ -164,7 +164,7 @@ class ScoreAuswahl(QDialog):
         self.setLayout(frameLayoutV)
         
         for rb in self.radioButtonsScore:
-            rb.setFixedWidth(300)
+            rb.setFixedWidth(340)
         
         # Ggf ersten RadioButton aktivieren
         if self.aktuellGewaehlterScore == "":

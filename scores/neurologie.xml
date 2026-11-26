@@ -1200,4 +1200,132 @@
             </beurteilung> 
         </auswertung>
     </score>
+    <score name="Migraine Disability Assessment-Score (MIDAS)" gruppe="Neurologie">
+        <information>Abschätzung der Alltagsbeeinträchtigung durch Migräne</information>
+        <quelle autor="Stewart et al.">Development and testing of the Migraine Disability Assessment (MIDAS) Questionnaire to assess headache-related disability</quelle>
+        <part id="0" typ="Frame" zeile="0" spalte="0">
+            <widget id="100" typ="LineEdit" titel="1. An wie vielen Tagen in den letzten drei Monaten wurde &#xa;wegen Kopfschmerzen nicht zur Arbeit/zur Schule gegangen?">
+                <regex>^\d+$</regex>
+            </widget>
+        </part>
+        <part id="1" typ="Frame" zeile="0" spalte="1">
+            <widget id="101" typ="LineEdit" titel="2. An wie vielen Tagen in den letzten drei Monaten war die Leistungsfähigkeit&#xa;bei der Arbeit/in der Schule wegen Kopfschmerzen um mindestens die Hälfte&#xa;reduziert (exklusive der unter 1. gezählten Tage)?">
+                <regex>^\d+$</regex>
+            </widget>
+        </part>
+        <part id="2" typ="Frame" zeile="1" spalte="0">
+            <widget id="102" typ="LineEdit" titel="3. An wie vielen Tagen in den letzten drei Monaten konnte&#xa;wegen Kopfschmerzen keine Hausarbeit geleistet werden?">
+                <regex>^\d+$</regex>
+            </widget>
+        </part>
+        <part id="3" typ="Frame" zeile="1" spalte="1">
+            <widget id="103" typ="LineEdit" titel="4. An wie vielen Tagen in den letzten drei Monaten war die Leistungsfähigkeit&#xa;im Haushalt wegen Kopfschmerzen um mindestens die Hälfte&#xa;reduziert (exklusive der unter 3. gezählten Tage)?">
+                <regex>^\d+$</regex>
+            </widget>
+        </part>
+        <part id="4" typ="Frame" zeile="2" spalte="0">
+            <widget id="104" typ="LineEdit" titel="5. An wie vielen Tagen in den letzten drei Monaten wurden wegen&#xa;Kopfschmerzen familiäre, soziale oder Freizeitaktivitäten verpasst?">
+                <regex>^\d+$</regex>
+            </widget>
+        </part>
+        <berechnung>
+            <formel>$id{100} + $id{101} + $id{102} + $id{103} + $id{104}</formel>
+            <ergebniseinheit>Punkte</ergebniseinheit>
+            <variablen />
+        </berechnung>
+        <auswertung>
+            <beurteilung>
+                <ergebnisbereich>0-5 Punkte</ergebnisbereich>
+                <beschreibung>Grad I: Minimale Beeinträchtigung</beschreibung>
+                <regel>KLEINERGLEICHALS 5</regel>
+            </beurteilung> 
+            <beurteilung>
+                <ergebnisbereich>6-10 Punkte</ergebnisbereich>
+                <beschreibung>Grad II: Geringe Beeinträchtigung</beschreibung>
+                <regel>GROESSERGLEICHALS 6</regel>
+                <regel>KLEINERGLEICHALS 10</regel>
+            </beurteilung> 
+            <beurteilung>
+                <ergebnisbereich>11-20 Punkte</ergebnisbereich>
+                <beschreibung>Grad III: Mäßige Beeinträchtigung</beschreibung>
+                <regel>GROESSERGLEICHALS 11</regel>
+                <regel>KLEINERGLEICHALS 20</regel>
+            </beurteilung> 
+            <beurteilung>
+                <ergebnisbereich> &#x2264; 21 Punkte</ergebnisbereich>
+                <beschreibung>Grad IV: Schwere Beeinträchtigung</beschreibung>
+                <regel>GROESSERGLEICHALS 21</regel>
+            </beurteilung> 
+        </auswertung>
+    </score>
+    <score name="Migraine Associated Risk of Stroke-Score (MARS+)" gruppe="Neurologie">
+        <information>Abschätzung ds Risikos für einen ischämischen Schlaganfall bei Migräne</information>
+        <quelle autor="Caylee et al.">Introducing a risk score for predicting ischemic stroke in migraine with or without visual aura</quelle>
+        <part id="0" typ="Frame" zeile="0" spalte="0">
+            <widget id="100" typ="CheckBox" titel="Alter &#x2265; 65 Jahre" alterspruefung="True" altersregel="GROESSERGLEICHALS 65">
+                <wert>1</wert>
+            </widget>
+            <widget id="101" typ="CheckBox" titel="Nicht-weiße Hautfarbe">
+                <wert>2</wert>
+            </widget>
+            <widget id="102" typ="CheckBox" titel="Arterielle Hypertonie">
+                <wert>2</wert>
+            </widget>
+            <widget id="103" typ="CheckBox" titel="Diabetes mellitus">
+                <wert>3</wert>
+            </widget>
+            <widget id="104" typ="LineEdit" titel="Körpergewicht" gewichtpruefung="True">
+                <regex>^\d+([.,]\d)?$</regex>  
+                <einheit>kg</einheit>
+            </widget>
+            <widget id="105" typ="LineEdit" titel="Körpergröße" groessepruefung="True">
+                <regex>^\d+([.,]\d)?$</regex>  
+                <einheit>cm</einheit>
+            </widget>
+            <widget id="106" typ="CheckBox" titel="Vorhofflimmern">
+                <wert>2</wert>
+            </widget>
+            <widget id="107" typ="CheckBox" titel="Steroidtherapie/ -konsum">
+                <wert>3</wert>
+            </widget>
+            <widget id="108" typ="CheckBox" titel="Opioidtherapie/ -konsum">
+                <wert>2</wert>
+            </widget>
+            <widget id="109" typ="CheckBox" titel="SSRI-Therapie">
+                <wert>1</wert>
+            </widget>
+            <widget id="110" typ="CheckBox" titel="Aura">
+                <wert>2</wert>
+            </widget>
+        </part>
+        <berechnung>
+            <formel>$id{100} + $id{101} + $id{102} + $id{103} + $var{bmi30} + $id{106} + $id{107} + $id{108} + $id{109} + $id{110}</formel>
+            <ergebniseinheit>Punkte</ergebniseinheit>
+            <variablen>
+                <variable name="bmi">$id{104} / $id{105} / $id{105} * 10000</variable>
+                <variable name="bmi30">
+                    <bedingung>
+                        <regel>$var{bmi} GROESSERGLEICHALS 30</regel>
+                        <wert>2</wert>
+                    </bedingung>
+                    <bedingung>
+                        <regel>$var{bmi} KLEINERALS 30</regel>
+                        <wert>0</wert>
+                    </bedingung>
+                </variable>
+            </variablen>
+        </berechnung>
+        <auswertung>
+            <beurteilung>
+                <ergebnisbereich> &#x2264; 4 Punkte</ergebnisbereich>
+                <beschreibung>Geringes Schlaganfallrisiko</beschreibung>
+                <regel>KLEINERGLEICHALS 4</regel>
+            </beurteilung> 
+            <beurteilung>
+                <ergebnisbereich> &#x2265; 5 Punkte</ergebnisbereich>
+                <beschreibung>Hohes Schlaganfallrisiko</beschreibung>
+                <regel>GROESSERGLEICHALS 5</regel>
+            </beurteilung> 
+        </auswertung>
+    </score>
 </root>
